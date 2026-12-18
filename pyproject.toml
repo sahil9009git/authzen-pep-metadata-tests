@@ -1,0 +1,9 @@
+[project]
+name = "authzen-pep-metadata-tests"
+version = "0.1.0"
+description = "Draft PEP-side test vectors and harness for the AuthZEN PDP metadata rules in openid/authzen#818"
+requires-python = ">=3.9"
+license = { text = "Apache-2.0" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

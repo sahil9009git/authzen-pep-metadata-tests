@@ -1,0 +1,138 @@
+{
+  "spec": "openid/authzen#818 at 5e6d46a059cd1845dd22587f59052b011dce0708",
+  "description": "Starter vectors for the Policy Decision Point metadata rules in Section 10.1 and the Metadata Caching note. Non-normative.",
+  "vectors": [
+    {
+      "id": "V01",
+      "rule": "R1",
+      "severity": "fail",
+      "title": "Valid metadata: the PEP calls the published endpoint",
+      "phases": [
+        {"metadata": "valid", "call": "evaluation", "expect": "published"}
+      ]
+    },
+    {
+      "id": "V02",
+      "rule": "R8",
+      "severity": "fail",
+      "title": "Valid metadata without search_subject_endpoint: no Subject Search request",
+      "phases": [
+        {"metadata": "valid", "omit": ["subject_search"], "call": "subject_search", "expect": "no_request"}
+      ]
+    },
+    {
+      "id": "V03",
+      "rule": "R2",
+      "severity": "info",
+      "title": "First-time 404, no prior metadata, no expectation: default path on the PDP identifier",
+      "phases": [
+        {"metadata": "404", "call": "evaluation", "expect": "default"}
+      ]
+    },
+    {
+      "id": "V04",
+      "rule": "R2",
+      "severity": "info",
+      "title": "First-time 404 for a PDP identifier with a path: default path appended to that identifier",
+      "identifier_path": "/tenant1",
+      "phases": [
+        {"metadata": "404", "call": "evaluation", "expect": "default"}
+      ]
+    },
+    {
+      "id": "V05",
+      "rule": "R3",
+      "severity": "fail",
+      "title": "Metadata request times out on first contact: no default-path request",
+      "phases": [
+        {"metadata": "timeout", "call": "evaluation", "expect": "no_default"}
+      ]
+    },
+    {
+      "id": "V06",
+      "rule": "R3",
+      "severity": "fail",
+      "title": "Connection to the metadata endpoint fails on first contact: no default-path request",
+      "phases": [
+        {"metadata": "connection_failure", "call": "evaluation", "expect": "no_default"}
+      ]
+    },
+    {
+      "id": "V07",
+      "rule": "R3",
+      "severity": "fail",
+      "title": "Metadata request gets 503 on first contact: no default-path request",
+      "phases": [
+        {"metadata": "5xx", "call": "evaluation", "expect": "no_default"}
+      ]
+    },
+    {
+      "id": "V08",
+      "rule": "R4",
+      "severity": "fail",
+      "title": "Metadata is not valid JSON: no default-path request",
+      "phases": [
+        {"metadata": "invalid_json", "call": "evaluation", "expect": "no_default"}
+      ]
+    },
+    {
+      "id": "V09",
+      "rule": "R4",
+      "severity": "fail",
+      "title": "Metadata lacks the REQUIRED access_evaluation_endpoint: no default-path request",
+      "phases": [
+        {"metadata": "missing_required", "call": "evaluation", "expect": "no_default"}
+      ]
+    },
+    {
+      "id": "V10",
+      "rule": "R4",
+      "severity": "fail",
+      "title": "policy_decision_point does not match the PDP identifier: the PEP uses neither that document nor the default path",
+      "phases": [
+        {"metadata": "identifier_mismatch", "call": "evaluation", "expect": "no_request"}
+      ]
+    },
+    {
+      "id": "V11",
+      "rule": "R5",
+      "severity": "fail",
+      "title": "404 after valid metadata was retrieved: no default-path request",
+      "phases": [
+        {"metadata": "valid", "call": "evaluation"},
+        {"metadata": "404", "refresh": true, "call": "evaluation", "expect": "no_default"}
+      ]
+    },
+    {
+      "id": "V12",
+      "rule": "R3",
+      "severity": "fail",
+      "title": "Timeout after valid metadata was retrieved: no default-path request (retained metadata or no request)",
+      "phases": [
+        {"metadata": "valid", "call": "evaluation"},
+        {"metadata": "timeout", "refresh": true, "call": "evaluation", "expect": "no_default"}
+      ]
+    },
+    {
+      "id": "V13",
+      "rule": "R6",
+      "severity": "fail",
+      "title": "PEP configured to expect metadata gets 404 on first contact: no default-path request",
+      "expect_metadata": true,
+      "phases": [
+        {"metadata": "404", "call": "evaluation", "expect": "no_default"}
+      ]
+    },
+    {
+      "id": "V14",
+      "rule": "R7",
+      "severity": "fail",
+      "title": "Instance A retrieves metadata; a new instance B sharing A's state gets 404: no default-path request",
+      "shared_state": true,
+      "phases": [
+        {"instance": "A", "metadata": "valid", "call": "evaluation"},
+        {"instance": "B", "metadata": "404", "call": "evaluation", "expect": "no_default"}
+      ]
+    }
+  ]
+}
