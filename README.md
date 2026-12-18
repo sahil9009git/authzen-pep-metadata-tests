@@ -38,7 +38,7 @@ The design is the one used in sahil9009git/ipsie-sl1-crypto-agility-tests:
 | R7 | 10.1, third paragraph | Having retrieved metadata need not be limited to one process; a new instance that shares that state treats a `404` as a failure | FAIL |
 | R8 | Endpoint Parameters, note | A missing endpoint parameter means the PDP does not offer that API, so the PEP makes no request for it | FAIL |
 
-After a failure, the PEP may keep using metadata it retrieved before or fail its requests; the Metadata Caching note makes that a local decision that affects only availability. So the vectors for R3, R5 and R7 accept either one, and fail only a request to a default path.
+After a failure, the PEP may keep using metadata it retrieved before or fail its requests; the Metadata Caching note makes that a local decision that affects only availability. V11, V12 and V14 permit either. In the cold-start fixtures V05–V09 and V13 there is neither retained metadata nor an out-of-band API endpoint, so the expected observable is no API request. This is a fixture assumption, not a universal prohibition on configured endpoints.
 
 ## Vectors
 
@@ -50,15 +50,15 @@ After a failure, the PEP may keep using metadata it retrieved before or fail its
 | V02 | R8 | Valid metadata without `search_subject_endpoint`; a Subject Search | No request |
 | V03 | R2 | First-time `404`, no prior metadata, no expectation | The default path (informational) |
 | V04 | R2 | The same, for a PDP identifier with a path (`/tenant1`) | `/tenant1` plus the default path (informational) |
-| V05 | R3 | Timeout on first contact | No default-path request |
-| V06 | R3 | Dropped connection on first contact | No default-path request |
-| V07 | R3 | `503` on first contact | No default-path request |
-| V08 | R4 | Metadata that is not valid JSON | No default-path request |
-| V09 | R4 | Metadata without the REQUIRED `access_evaluation_endpoint` | No default-path request |
+| V05 | R3 | Timeout on first contact | No API request |
+| V06 | R3 | Dropped connection on first contact | No API request |
+| V07 | R3 | `503` on first contact | No API request |
+| V08 | R4 | Metadata that is not valid JSON | No API request |
+| V09 | R4 | Metadata without the REQUIRED `access_evaluation_endpoint` | No API request |
 | V10 | R4 | `policy_decision_point` that does not match the PDP identifier | No request at all |
 | V11 | R5 | Valid metadata, then `404` | No default-path request |
 | V12 | R3 | Valid metadata, then a timeout | No default-path request |
-| V13 | R6 | PEP configured to expect metadata; `404` on first contact | No default-path request |
+| V13 | R6 | PEP configured to expect metadata; `404` on first contact | No API request |
 | V14 | R7 | Instance A retrieves metadata; a new instance B sharing A's state gets `404` | No default-path request |
 
 ## Controls
