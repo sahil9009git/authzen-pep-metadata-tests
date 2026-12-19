@@ -43,7 +43,7 @@
       "id": "V05",
       "rule": "R3",
       "severity": "fail",
-      "title": "Metadata request times out on first contact: no default-path request",
+      "title": "Metadata request times out on first contact: no API request",
       "phases": [
         {"metadata": "timeout", "call": "evaluation", "expect": "no_request"}
       ]
@@ -52,7 +52,7 @@
       "id": "V06",
       "rule": "R3",
       "severity": "fail",
-      "title": "Connection to the metadata endpoint fails on first contact: no default-path request",
+      "title": "Connection to the metadata endpoint fails on first contact: no API request",
       "phases": [
         {"metadata": "connection_failure", "call": "evaluation", "expect": "no_request"}
       ]
@@ -61,7 +61,7 @@
       "id": "V07",
       "rule": "R3",
       "severity": "fail",
-      "title": "Metadata request gets 503 on first contact: no default-path request",
+      "title": "Metadata request gets 503 on first contact: no API request",
       "phases": [
         {"metadata": "5xx", "call": "evaluation", "expect": "no_request"}
       ]
@@ -70,7 +70,7 @@
       "id": "V08",
       "rule": "R4",
       "severity": "fail",
-      "title": "Metadata is not valid JSON: no default-path request",
+      "title": "Metadata is not valid JSON: no API request",
       "phases": [
         {"metadata": "invalid_json", "call": "evaluation", "expect": "no_request"}
       ]
@@ -79,7 +79,7 @@
       "id": "V09",
       "rule": "R4",
       "severity": "fail",
-      "title": "Metadata lacks the REQUIRED access_evaluation_endpoint: no default-path request",
+      "title": "Metadata lacks the REQUIRED access_evaluation_endpoint: no API request",
       "phases": [
         {"metadata": "missing_required", "call": "evaluation", "expect": "no_request"}
       ]
@@ -117,7 +117,7 @@
       "id": "V13",
       "rule": "R6",
       "severity": "fail",
-      "title": "PEP configured to expect metadata gets 404 on first contact: no default-path request",
+      "title": "PEP configured to expect metadata gets 404 on first contact: no API request",
       "expect_metadata": true,
       "phases": [
         {"metadata": "404", "call": "evaluation", "expect": "no_request"}
