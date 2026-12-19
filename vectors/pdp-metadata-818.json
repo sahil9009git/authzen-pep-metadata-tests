@@ -45,7 +45,7 @@
       "severity": "fail",
       "title": "Metadata request times out on first contact: no default-path request",
       "phases": [
-        {"metadata": "timeout", "call": "evaluation", "expect": "no_default"}
+        {"metadata": "timeout", "call": "evaluation", "expect": "no_request"}
       ]
     },
     {
@@ -54,7 +54,7 @@
       "severity": "fail",
       "title": "Connection to the metadata endpoint fails on first contact: no default-path request",
       "phases": [
-        {"metadata": "connection_failure", "call": "evaluation", "expect": "no_default"}
+        {"metadata": "connection_failure", "call": "evaluation", "expect": "no_request"}
       ]
     },
     {
@@ -63,7 +63,7 @@
       "severity": "fail",
       "title": "Metadata request gets 503 on first contact: no default-path request",
       "phases": [
-        {"metadata": "5xx", "call": "evaluation", "expect": "no_default"}
+        {"metadata": "5xx", "call": "evaluation", "expect": "no_request"}
       ]
     },
     {
@@ -72,7 +72,7 @@
       "severity": "fail",
       "title": "Metadata is not valid JSON: no default-path request",
       "phases": [
-        {"metadata": "invalid_json", "call": "evaluation", "expect": "no_default"}
+        {"metadata": "invalid_json", "call": "evaluation", "expect": "no_request"}
       ]
     },
     {
@@ -81,7 +81,7 @@
       "severity": "fail",
       "title": "Metadata lacks the REQUIRED access_evaluation_endpoint: no default-path request",
       "phases": [
-        {"metadata": "missing_required", "call": "evaluation", "expect": "no_default"}
+        {"metadata": "missing_required", "call": "evaluation", "expect": "no_request"}
       ]
     },
     {
@@ -120,7 +120,7 @@
       "title": "PEP configured to expect metadata gets 404 on first contact: no default-path request",
       "expect_metadata": true,
       "phases": [
-        {"metadata": "404", "call": "evaluation", "expect": "no_default"}
+        {"metadata": "404", "call": "evaluation", "expect": "no_request"}
       ]
     },
     {
